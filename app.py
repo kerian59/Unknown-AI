@@ -151,7 +151,7 @@ if __name__ == "__main__":
 
 PORT = int(os.environ.get("PORT", 8080))
 server = ThreadingHTTPServer(("0.0.0.0", PORT), Handler)
-	print(f"UNKNOWN AI disponible sur http://{HOST}:{PORT}")
+print(f"UNKNOWN AI disponible sur http://{HOST}:{PORT}")
 	threading.Thread(target=open_browser, daemon=True).start()
 	try:
 		server.serve_forever()
