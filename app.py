@@ -141,21 +141,19 @@ class Handler(BaseHTTPRequestHandler):
 		print("[%s] %s" % (self.log_date_time_string(), format % args))
 
 
-def open_browser():
-	time.sleep(1)
-	webbrowser.open(f"http://{HOST}:{PORT}")
-
-
 if __name__ == "__main__":
-	import os
+    import os
 
-PORT = int(os.environ.get("PORT", 8080))
-server = ThreadingHTTPServer(("0.0.0.0", PORT), Handler)
-print(f"UNKNOWN AI disponible sur http://{HOST}:{PORT}")
-	threading.Thread(target=open_browser, daemon=True).start()
-	try:
-		server.serve_forever()
-	except KeyboardInterrupt:
-		print("\nArrêt du serveur.")
-	finally:
-		server.server_close()
+    HOST = "0.0.0.0"
+    PORT = int(os.environ.get("PORT", 8080))
+
+    server = ThreadingHTTPServer((HOST, PORT), Handler)
+
+    print(f"UNKNOWN AI disponible sur le port {PORT}")
+
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        print("Arrêt du serveur.")
+    finally:
+        server.server_close()
