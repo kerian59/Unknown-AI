@@ -147,7 +147,10 @@ def open_browser():
 
 
 if __name__ == "__main__":
-	server = ThreadingHTTPServer((HOST, PORT), Handler)
+	import os
+
+PORT = int(os.environ.get("PORT", 8080))
+server = ThreadingHTTPServer(("0.0.0.0", PORT), Handler)
 	print(f"UNKNOWN AI disponible sur http://{HOST}:{PORT}")
 	threading.Thread(target=open_browser, daemon=True).start()
 	try:
